@@ -1,2 +1,16 @@
-
+# python
 .venv
+__pycache__/
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# credenciais
+profiles.yml
+.env
+
+# Sistema e editor
+Thumbs.db
+.vscode/
