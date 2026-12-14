@@ -1,0 +1,13 @@
+# Copie este arquivo para ~/.dbt/profiles.yml e preencha o .env (veja .env.example).
+# Nenhum valor aqui é segredo: tudo vem de variáveis de ambiente.
+nyc_taxi_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: databricks
+      catalog: nyc_taxi
+      schema: "{{ env_var('DBT_DATABRICKS_SCHEMA') }}"
+      host: "{{ env_var('DBT_DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DBT_DATABRICKS_HTTP_PATH') }}"
+      token: "{{ env_var('DBT_DATABRICKS_TOKEN') }}"
+      threads: 4
