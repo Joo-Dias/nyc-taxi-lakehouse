@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: tlc
+    description: Dados de corridas da NYC Taxi & Limousine Commission
+    database: nyc_taxi
+    schema: bronze
+    tables:
+      - name: yellow_trips
+        description: Corridas do Yellow Taxi, sem transformação. Uma linha por corrida.
+        config:
+          loaded_at_field: _ingested_at
+          freshness:
+            warn_after: {count: 35, period: day}
+            error_after: {count: 45, period: day}
+        columns:
+          - name: _source_file
+            description: Caminho do arquivo de origem
+          - name: _ingested_at
+            description: Data e hora da carga na bronze
