@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: dim_zones
+    description: Zonas de táxi, uma linha por zona.
+    columns:
+      - name: zone_id
+        data_tests:
+          - unique
+          - not_null
+      - name: is_airport
+        description: Verdadeiro para JFK, LaGuardia e Newark.
+        data_tests:
+          - not_null
