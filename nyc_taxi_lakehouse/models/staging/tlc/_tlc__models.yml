@@ -16,6 +16,10 @@ models:
       - name: pickup_zone_id
         data_tests:
           - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_tlc__taxi_zones')
+                field: zone_id
       - name: total_amount
         data_tests:
           - not_null
@@ -25,3 +29,10 @@ models:
               arguments:
                 values: [0, 1, 2, 3, 4, 5, 6]
                 quote: false
+      - name: stg_tlc__taxi_zones
+        description: Zonas de táxi da TLC, uma linha por zona.
+        columns:
+          - name: zone_id
+            data_tests:
+              - unique
+              - not_null
