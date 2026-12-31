@@ -33,7 +33,16 @@ models:
   nyc_taxi_lakehouse:
     staging:
       +materialized: view
-    marts:
-      +materialized: table
+      +schema: silver
     intermediate:
       +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: gold
+
+seeds:
+  nyc_taxi_lakehouse:
+    +schema: silver
+    taxi_zone_lookup:
+      +column_types:
+        LocationID: int

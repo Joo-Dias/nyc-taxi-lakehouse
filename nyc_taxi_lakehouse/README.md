@@ -50,7 +50,7 @@ herda a regra da sua camada.
 
 ## Regras por camada
 
-- **Staging** lê apenas de `source()`, em relação 1:1 com a tabela de origem.
+- **Staging** lê de `source()` e `seeds()`, em relação 1:1 com a tabela de origem.
   Sem joins e sem agregações.
 - **Intermediate e marts** leem apenas de outros modelos, via `ref()`. Nunca
   escreva o nome de uma tabela diretamente no SQL.
